@@ -93,6 +93,6 @@
   "publish": {
     "provider": "github",
     "owner": "ever-co",
-    "repo": "ever-rec-desktop"
+    "repo": "rec-desktop"
   }
 }
