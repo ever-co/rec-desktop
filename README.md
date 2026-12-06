@@ -1,6 +1,6 @@
 # Ever Rec Desktop
 
-[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/ever-co/ever-rec-desktop)
+[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/ever-co/rec-desktop)
 [![Gitter](https://badges.gitter.im/JoinChat.svg)](https://gitter.im/ever-co/ever-rec-desktop?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 [![Get help on Codementor](https://cdn.codementor.io/badges/get_help_github.svg)](https://www.codementor.io/evereq?utm_source=github&utm_medium=button&utm_term=evereq&utm_campaign=github)
 
@@ -9,7 +9,7 @@
 **Ever® Rec™ Desktop** is a cutting-edge desktop application designed to seamlessly capture screens and transform continuous screenshots into a unified, high-quality video. Built with Electron and Angular, it empowers users to create tutorials, record gameplay, monitor workflows, and much more with efficiency and ease. The application operates unobtrusively, allowing users to focus on their tasks while it manages screen recording in the background.
 
 It's a part of **Ever® Rec™ - Open Screen Capture, Screen Recording, Images & Video Sharing Platform**.  
-Please check our official website <https://rec.so> and GitHub repository <https://github.com/ever-co/ever-rec> for more information.
+Please check our official website <https://rec.so> and GitHub repository <https://github.com/ever-co/rec> for more information.
 
 ## ✨ Features
 
@@ -35,7 +35,7 @@ TODO
 ## 🔗 Links
 
 - **<https://rec.so>** - official website
-- **<https://github.com/ever-co/ever-rec>** - Platform Mono-Repo
+- **<https://github.com/ever-co/rec>** - Platform Mono-Repo
 - **<https://app.rec.so>** - SaaS Platform (WIP)
 - **<https://ever.co>** - get more information about our company products.
 
@@ -145,13 +145,13 @@ If you discover any issue regarding security, please disclose the information re
 
 This software is available under the following licenses:
 
--   [Ever® Rec™ Platform Community Edition](https://github.com/ever-co/ever-rec/blob/master/LICENSES.md#ever-rec-platform-community-edition-license)
--   [Ever® Rec™ Platform Small Business](https://github.com/ever-co/ever-rec/blob/master/LICENSES.md#ever-rec-platform-small-business-license)
--   [Ever® Rec™ Platform Enterprise](https://github.com/ever-co/ever-rec/blob/master/LICENSES.md#ever-rec-platform-enterprise-license)
+-   [Ever® Rec™ Platform Community Edition](https://github.com/ever-co/rec/blob/master/LICENSES.md#ever-rec-platform-community-edition-license)
+-   [Ever® Rec™ Platform Small Business](https://github.com/ever-co/rec/blob/master/LICENSES.md#ever-rec-platform-small-business-license)
+-   [Ever® Rec™ Platform Enterprise](https://github.com/ever-co/rec/blob/master/LICENSES.md#ever-rec-platform-enterprise-license)
 
 #### The default Ever® Rec™ Platform license, without a valid Ever® Rec™ Platform Enterprise or Ever® Rec™ Platform Small Business License agreement, is the Ever® Rec™ Platform Community Edition License
 
-We support the open-source community. If you're building awesome non-profit/open-source projects, we're happy to help and will provide (subject to [acceptance criteria](https://github.com/ever-co/ever-rec/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects)) Ever Rec Enterprise edition license and free hosting option! Feel free to contact us at <mailto:ever@ever.co> to make a request. More details are explained in our [Wiki](https://github.com/ever-co/ever-rec/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects).
+We support the open-source community. If you're building awesome non-profit/open-source projects, we're happy to help and will provide (subject to [acceptance criteria](https://github.com/ever-co/rec/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects)) Ever Rec Enterprise edition license and free hosting option! Feel free to contact us at <mailto:ever@ever.co> to make a request. More details are explained in our [Wiki](https://github.com/ever-co/rec/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects).
 
 #### Please see [LICENSES](LICENSES.md) for more information on licenses
 
@@ -174,14 +174,14 @@ All other brand and product names are trademarks, registered trademarks, or serv
 
 ## 💪 Thanks to our Contributors
 
-See our contributors list in [CONTRIBUTORS.md](https://github.com/ever-co/ever-rec-desktop/blob/develop/.github/CONTRIBUTORS.md).
-You can also view a full list of our [contributors tracked by Github](https://github.com/ever-co/ever-rec-desktop/graphs/contributors).
+See our contributors list in [CONTRIBUTORS.md](https://github.com/ever-co/rec-desktop/blob/develop/.github/CONTRIBUTORS.md).
+You can also view a full list of our [contributors tracked by Github](https://github.com/ever-co/rec-desktop/graphs/contributors).
 
-<img src="https://contributors-img.web.app/image?repo=ever-co/ever-rec-desktop" />
+<img src="https://contributors-img.web.app/image?repo=ever-co/rec-desktop" />
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=ever-co/ever-rec-desktop&type=Date)](https://star-history.com/#ever-co/ever-rec-desktop&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ever-co/rec-desktop&type=Date)](https://star-history.com/#ever-co/rec-desktop&Date)
 
 ## ❤️ Powered By
 
