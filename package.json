@@ -6,7 +6,7 @@
   "homepage": "https://rec.so",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ever-co/ever-rec-desktop.git"
+    "url": "git+https://github.com/ever-co/rec-desktop.git"
   },
   "private": true,
   "author": {
@@ -15,7 +15,7 @@
     "url": "https://ever.co"
   },
   "bugs": {
-    "url": "https://github.com/ever-co/ever-rec-desktop/issues"
+    "url": "https://github.com/ever-co/rec-desktop/issues"
   },
   "scripts": {
     "postinstall": "electron-builder install-app-deps",
