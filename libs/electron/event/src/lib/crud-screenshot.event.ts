@@ -61,13 +61,10 @@ export function crudScreeshotEvents() {
         },
         withDeleted: deleted,
         order: { [`${sortField}`]: sortOrder },
-        relations: [
-          'metadata',
-          'metadata.application',
-          'chunks',
-          'chunks.metadata',
-          'chunks.metadata.application',
-        ],
+        relations: {
+          metadata: { application: true },
+          chunks: { metadata: { application: true } },
+        },
         ...(limit !== -1 && {
           skip: (page - 1) * limit,
           take: limit,
@@ -105,7 +102,7 @@ export function crudScreeshotEvents() {
       const user = await userSessionService.currentUser();
 
       const [data, count] = await screenshotService.findAndCount({
-        relations: ['metadata', 'metadata.application'],
+        relations: { metadata: { application: true } },
         ...(filter && {
           where: {
             timeLog: {

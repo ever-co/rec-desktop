@@ -29,7 +29,7 @@
         @let isSelected = audio.id === currentAudio?.id;
         <!-- Get duration -->
         @let audioDuration =
-          audio?.metadata?.duration
+          $safeNavigationMigration(audio?.metadata?.duration)
             | humanize
               : 's'
               : 'mm:ss'

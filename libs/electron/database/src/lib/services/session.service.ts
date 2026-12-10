@@ -44,7 +44,7 @@ export class SessionService {
   public async getActiveSession(): Promise<ISession | null> {
     return this.repository.findOne({
       where: { logoutAt: null },
-      relations: ["timeLogs", "user"],
+      relations: { timeLogs: true, user: true },
       order: {
         createdAt: 'DESC'
       }

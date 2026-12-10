@@ -46,7 +46,7 @@ export function crudVideoEvents() {
           },
         },
         order: { createdAt: 'DESC' },
-        relations: ['metadata', 'chunks'],
+        relations: { metadata: true, chunks: true },
         skip: (page - 1) * limit,
         take: limit,
       });

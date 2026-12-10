@@ -1,5 +1,5 @@
 
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import {
@@ -34,6 +34,7 @@ interface ILink {
     MatIconModule
 ],
   templateUrl: './setting.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './setting.component.scss',
 })
 export class SettingComponent implements OnDestroy {

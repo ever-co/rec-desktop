@@ -23,7 +23,7 @@ export class PhotoService implements IPhotoService {
     const metadata = await this.photoMetadataService.save(input.metadata);
     photo.metadata = metadata;
     const { id } = await this.repository.save(photo);
-    return this.findOne({ where: { id }, relations: ['metadata'] });
+    return this.findOne({ where: { id }, relations: { metadata: true } });
   }
 
   public async update(

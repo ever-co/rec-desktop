@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { PowerAnalysisGraphComponent } from './power-analysis-graph.component';
 
@@ -8,7 +9,9 @@ describe('PowerAnalysisGraphComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PowerAnalysisGraphComponent]
+      imports: [PowerAnalysisGraphComponent],
+      // ngx-charts line chart uses @angular/animations triggers.
+      providers: [provideNoopAnimations()],
     })
     .compileComponents();
 

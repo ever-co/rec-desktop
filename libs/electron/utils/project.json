@@ -7,25 +7,12 @@
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/libs/electron/utils",
         "main": "libs/electron/utils/src/index.ts",
         "tsConfig": "libs/electron/utils/tsconfig.lib.json",
-        "assets": [
-          "libs/electron/utils/*.md"
-        ]
-      }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/{projectRoot}"
-      ],
-      "options": {
-        "jestConfig": "libs/electron/utils/jest.config.ts"
+        "assets": ["libs/electron/utils/*.md"]
       }
     },
     "version": {
@@ -36,24 +23,24 @@
         "pushTags": true,
         "trackDeps": true,
         "baseBranch": "develop",
-        "postTargets": [
-          "build",
-          "publish"
-        ]
+        "postTargets": ["build", "publish"]
       }
     },
     "publish": {
       "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "parallelism": false,
       "options": {
         "parallel": false,
-        "commands": [
-          "cd dist/libs/electron/utils && npm publish"
-        ]
-      },
-      "dependsOn": [
-        "build"
-      ],
-      "parallelism": false
+        "commands": ["cd dist/libs/electron/utils && npm publish"]
+      }
+    },
+    "test": {
+      "configurations": {
+        "ci": {
+          "coverage": true
+        }
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IActionButton } from '@ever-co/shared-utils';
 import { ActionButtonGroupComponent } from '../group/action-button-group.component';
 
@@ -7,6 +7,7 @@ import { ActionButtonGroupComponent } from '../group/action-button-group.compone
     selector: 'lib-gallery-buttons-action',
     imports: [ActionButtonGroupComponent],
     templateUrl: './gallery-buttons-action.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './gallery-buttons-action.component.scss'
 })
 export class GalleryButtonsActionComponent {

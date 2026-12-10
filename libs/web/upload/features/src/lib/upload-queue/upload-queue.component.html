@@ -109,7 +109,7 @@
     <mat-tab>
       <ng-template mat-tab-label>
         <div class="flex items-center">
-          <mat-icon class="mr-2" [ngClass]="{ 'animate-spin': (inProgress$ | async)?.length }">sync</mat-icon>
+          <mat-icon class="mr-2" [ngClass]="{ 'animate-spin': $safeNavigationMigration((inProgress$ | async)?.length) }">sync</mat-icon>
           <span>In Progress</span>
           @if ((inProgress$ | async)?.length) {
             <span

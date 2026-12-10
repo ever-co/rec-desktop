@@ -71,7 +71,7 @@ export class ActivityService {
           }
         }
       },
-      relations: ['activities'],
+      relations: { activities: true },
     });
 
     return timeLogs.reduce((acc, log) => {
@@ -117,7 +117,7 @@ export class ActivityService {
           }
         },
       },
-      relations: ['timeLog'],
+      relations: { timeLog: true },
     });
 
     const hourlyDistribution = Array(24)
@@ -169,7 +169,7 @@ export class ActivityService {
           }
         }
       },
-      relations: ['activities'],
+      relations: { activities: true },
       order: {
         start: 'ASC',
       },
@@ -224,7 +224,7 @@ export class ActivityService {
         }
 
       },
-      relations: ['activities'],
+      relations: { activities: true },
     });
 
     return {

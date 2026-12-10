@@ -1,5 +1,5 @@
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -30,6 +30,7 @@ import { Subject, takeUntil, tap } from 'rxjs';
     MatSlideToggleModule
   ],
   templateUrl: './aws-storage.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './aws-storage.component.scss'
 })
 export class AwsStorageComponent implements OnInit, OnDestroy {

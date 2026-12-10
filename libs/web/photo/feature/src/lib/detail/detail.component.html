@@ -67,7 +67,7 @@
             <div class="text-sm text-gray-600 flex items-center flex-wrap">
               <span class="mr-2">{{ photo.createdAt | utcToLocalTime }}</span>
               <span class="text-gray-400 mr-2">•</span>
-              <span>{{ photo.metadata?.size | humanizeBytes }}</span>
+              <span>{{ $safeNavigationMigration(photo.metadata?.size) | humanizeBytes }}</span>
             </div>
           </div>
           <button

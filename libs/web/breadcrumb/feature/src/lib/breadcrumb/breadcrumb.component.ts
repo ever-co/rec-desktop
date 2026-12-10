@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
   IBreadcrumb,
@@ -12,6 +12,7 @@ import { Observable, map } from 'rxjs';
     selector: 'lib-breadcrumb',
     imports: [CommonModule, RouterModule],
     templateUrl: './breadcrumb.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './breadcrumb.component.scss'
 })
 export class BreadcrumbComponent implements OnInit {

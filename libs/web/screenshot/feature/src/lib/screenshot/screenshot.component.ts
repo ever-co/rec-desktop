@@ -1,5 +1,11 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -61,9 +67,10 @@ import {
     ImgFallbackDirective,
     IconFallbackDirective,
     MatTooltipModule,
-    ParseLinksPipe
+    ParseLinksPipe,
   ],
   templateUrl: './screenshot.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './screenshot.component.scss',
 })
 export class ScreenshotComponent implements OnInit, OnDestroy {
@@ -125,7 +132,11 @@ export class ScreenshotComponent implements OnInit, OnDestroy {
           where: {
             id,
           },
-          relations: ['metadata', 'metadata.application', 'video', 'chunks'],
+          relations: {
+            metadata: { application: true },
+            video: true,
+            chunks: true,
+          },
         },
       }),
     );
