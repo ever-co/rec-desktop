@@ -12133,16 +12133,16 @@ ng-packagr@22.3.0:
     tinyglobby "^0.2.12"
 
 node-abi@^3.3.0:
-  version "3.86.0"
-  resolved "https://registry.npmjs.org/node-abi/-/node-abi-3.86.0.tgz#10cb52a8e0f99514076b75ae80a256bdb1735e4c"
-  integrity sha512-sn9Et4N3ynsetj3spsZR729DVlGH6iBG4RiDMV7HEp3guyOW6W3S0unGpLDxT50mXortGUMax/ykUNQXdqc/Xg==
+  version "3.104.0"
+  resolved "http://localhost:4873/node-abi/-/node-abi-3.104.0.tgz#e90f75184a5cb7ebe2b22759a8686c60494a0885"
+  integrity sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==
   dependencies:
     semver "^7.3.5"
 
 node-abi@^4.2.0:
-  version "4.25.0"
-  resolved "https://registry.npmjs.org/node-abi/-/node-abi-4.25.0.tgz#4cd4f082c8fe5e29e2f3b529a49ce9aaab34513c"
-  integrity sha512-BRrQZc23ljOLms7EXVds3MOpB59/x7gaORodNuIwt96JKlflUmrOgv5hSJZEEM/WkW3uXpjZ4x1wcFu8V9mTpw==
+  version "4.43.0"
+  resolved "http://localhost:4873/node-abi/-/node-abi-4.43.0.tgz#d138bfd94980312afc8b54e11a8f88dcae4d1780"
+  integrity sha512-sey5XPoGJ2VBCcwtHhvwSbMMkYvXyvZkn+FjHsoFij3bcWjJRN4+3Zt7GsZOkgZ8J0maJFCWsYtralZDJVQncg==
   dependencies:
     semver "^7.6.3"
 
