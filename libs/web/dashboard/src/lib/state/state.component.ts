@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -17,6 +17,7 @@ import { map, Observable, Subject, takeUntil } from 'rxjs';
     MatProgressSpinnerModule,
   ],
   templateUrl: './state.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './state.component.scss',
 })
 export class StateComponent implements OnDestroy {

@@ -92,7 +92,11 @@ export class VideoConversionService implements ILoggable {
         },
       },
       withDeleted: true,
-      relations: ['screenshots', 'screenshots.metadata', 'chunks', 'metadata'],
+      relations: {
+        screenshots: { metadata: true },
+        chunks: true,
+        metadata: true,
+      },
       order: {
         screenshots: {
           createdAt: 'ASC',
@@ -149,12 +153,11 @@ export class VideoConversionService implements ILoggable {
           },
         },
         withDeleted: true,
-        relations: [
-          'screenshots',
-          'screenshots.metadata',
-          'chunks',
-          'metadata',
-        ],
+        relations: {
+          screenshots: { metadata: true },
+          chunks: true,
+          metadata: true,
+        },
         order: {
           screenshots: {
             createdAt: 'ASC',
@@ -351,7 +354,7 @@ export class VideoConversionService implements ILoggable {
 
           const video = await this.videoService.findOne({
             where: { id },
-            relations: ['metadata'],
+            relations: { metadata: true },
           });
 
           if (this.isTimeline) {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -26,6 +26,7 @@ import { ListComponent } from '../list/list.component';
         MatTooltipModule,
     ],
     templateUrl: './badge.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './badge.component.scss'
 })
 export class NotificationBadgeComponent implements OnInit {

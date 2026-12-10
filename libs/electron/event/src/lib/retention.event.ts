@@ -37,7 +37,7 @@ export function retentionEvents() {
       where: {
         createdAt: LessThan(moment().subtract(retention, 'days').toDate()),
       },
-      relations: ['screenshots', 'screenshots.video'],
+      relations: { screenshots: { video: true } },
     });
 
     if (timeLogs.length === 0) {

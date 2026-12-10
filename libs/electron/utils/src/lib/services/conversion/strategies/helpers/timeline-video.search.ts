@@ -25,7 +25,7 @@ export class TimelineVideoSearch {
   public async execute(): Promise<[IVideo[], number]> {
     // First, try to find a video with a timeline
     const video = await this.videoService.findOne({
-      relations: ['metadata'],
+      relations: { metadata: true },
       where: {
         timelines: { timeLogId: this.timeLogId },
         screenshots: { id: Not(IsNull()) },
@@ -41,7 +41,7 @@ export class TimelineVideoSearch {
 
     // If no video is found, find all videos associated with the time log
     return await this.videoService.findAndCount({
-      relations: ['metadata', 'screenshots'],
+      relations: { metadata: true, screenshots: true },
       where: {
         timeLog: { id: this.timeLogId },
         parent: { id: IsNull() },

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { selectDateRange } from '@ever-co/date-picker-data-access';
 import { HumanizePipe } from '@ever-co/shared-service';
@@ -16,6 +16,7 @@ import { map, Observable, Subject, takeUntil, tap } from 'rxjs';
   selector: 'lib-timesheet-statistics',
   imports: [CommonModule, MatIconModule, HumanizePipe],
   templateUrl: './timesheet-statistics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timesheet-statistics.component.scss',
 })
 export class TimesheetStatisticsComponent implements OnInit, OnDestroy {

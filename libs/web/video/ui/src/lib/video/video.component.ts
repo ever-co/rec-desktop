@@ -8,6 +8,7 @@ import {
   OnDestroy,
   Output,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -42,6 +43,7 @@ import { BehaviorSubject, fromEvent, Subject, takeUntil, tap } from 'rxjs';
     HumanizePipe,
   ],
   templateUrl: './video.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './video.component.scss',
 })
 export class VideoComponent implements AfterViewInit, OnDestroy {

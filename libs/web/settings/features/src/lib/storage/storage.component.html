@@ -1,13 +1,13 @@
 <div class="setting max-w-xl space-y-6 w-full">
   <p class="text font-bold">
-    Current disk used {{ (size$ | async)?.total | humanizeBytes }}
+    Current disk used {{ $safeNavigationMigration((size$ | async)?.total) | humanizeBytes }}
   </p>
   <mat-card appearance="outlined" class="rounded-df p-4">
     <ul class="divide-y divide-gray-300">
       <li class="flex items-center py-3">
         <mat-icon class="text-blue-500 mr-1">image</mat-icon>
         <div class="text-sm text-gray-900">
-          Screenshot {{ (size$ | async)?.screenshot | humanizeBytes }}
+          Screenshot {{ $safeNavigationMigration((size$ | async)?.screenshot) | humanizeBytes }}
         </div>
         <lib-action-button
           class="ml-auto"
@@ -17,7 +17,7 @@
       <li class="flex items-center py-3">
         <mat-icon class="text-cyan-500 mr-1">camera</mat-icon>
         <div class="text-sm text-gray-900">
-          Photo {{ (size$ | async)?.photo | humanizeBytes }}
+          Photo {{ $safeNavigationMigration((size$ | async)?.photo) | humanizeBytes }}
         </div>
         <lib-action-button
           class="ml-auto"
@@ -27,7 +27,7 @@
       <li class="flex items-center py-3">
         <mat-icon class="text-red-500 mr-1">movie</mat-icon>
         <div class="text-sm text-gray-900">
-          Video {{ (size$ | async)?.video | humanizeBytes }}
+          Video {{ $safeNavigationMigration((size$ | async)?.video) | humanizeBytes }}
         </div>
         <lib-action-button
           class="ml-auto"
@@ -37,7 +37,7 @@
       <li class="flex items-center py-3">
         <mat-icon class="text-purple-500 mr-1">graphic_eq</mat-icon>
         <div class="text-sm text-gray-900">
-          Audio {{ (size$ | async)?.audio | humanizeBytes }}
+          Audio {{ $safeNavigationMigration((size$ | async)?.audio) | humanizeBytes }}
         </div>
         <lib-action-button
           class="ml-auto"

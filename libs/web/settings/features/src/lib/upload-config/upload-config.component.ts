@@ -1,5 +1,5 @@
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -27,6 +27,7 @@ import { Subject, takeUntil, tap } from 'rxjs';
     MatSlideToggleModule
 ],
     templateUrl: './upload-config.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './upload-config.component.scss'
 })
 export class UploadConfigComponent implements OnInit, OnDestroy {
