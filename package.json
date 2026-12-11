@@ -141,6 +141,14 @@
     "verdaccio": "7.1.3",
     "webpack-node-externals": "^3.0.0"
   },
+  "resolutions": {
+    "**/@nx/devkit/minimatch": "^11.0.12",
+    "**/@nx/jest/minimatch": "^11.0.12",
+    "**/@verdaccio/core/minimatch": "^11.0.12",
+    "**/@verdaccio/package-filter/minimatch": "^11.0.12",
+    "**/copy-webpack-plugin/serialize-javascript": "^7.1.5",
+    "**/nx/minimatch": "^11.0.12"
+  },
   "snyk": true,
   "publishConfig": {
     "registry": "http://localhost:4873"
