@@ -1,13 +1,35 @@
 name: Make Desktop App
 
+# Builds the Ever Rec desktop installers, one leg per OS and architecture, and uploads them.
+#
+# Where the legs run. GitHub Actions is not used in ever-co (owner 2026-11-11, permanent billing block), so in ever-co this
+# file runs in-cluster (k8s-gitops apps/ci-builds, catalog entry ever-co/ever-rec-desktop, `jobs_here`) on every push to
+# stage and main:
+#   - linux-x64 on a Linux build pod;
+#   - windows-x64 on the Windows builder VM (homelab docs/infrastructure/ci-builds-windows-builder.md), signed with Azure
+#     Trusted Signing.
+# There is no macOS machine outside Actions, so the macOS legs run only in forks, which run every leg on their own Actions.
+# A manual in-cluster run of one leg: homelab scripts/ci-builds-run.py ever-co/rec-desktop <branch> make-desktop-app.yml 4
+#   --secret ci-repo-ever-co-rec-desktop --job build --matrix label:windows-x64 --os windows
+#
+# Windows signing: Ever's Azure Trusted Signing account (`ever`, certificate profile `ever-public-trust`, publisher
+# `Ever Co. LTD`), as Ever Gauzy, Ever Teams and Ever Works sign. The credentials are the secrets AZURE_TENANT_ID,
+# AZURE_CLIENT_ID and AZURE_CLIENT_SECRET (in-cluster: OpenBao kv/ci-builds/ever-co/rec-desktop). Forks have none and build
+# unsigned with a warning; ever-co's own builds fail instead. See scripts/ci/windows-signing-options.mjs.
+
 on:
+  push:
+    branches: [stage, main]
   workflow_dispatch:
     inputs:
       debug:
         type: boolean
-        description: 'Run the build with debug logging'
+        description: 'Run the packaging with electron-builder debug logging'
         required: false
         default: false
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,18 +37,192 @@ concurrency:
 
 jobs:
   build:
+    name: ${{ matrix.label }}
+    # In ever-co only in-cluster (vars.CI_IN_CLUSTER is set there alone), unless the repository variable RUN_ON_ACTIONS is
+    # 'true'. Forks run it on their own Actions.
+    if: vars.CI_IN_CLUSTER == 'true' || github.repository_owner != 'ever-co' || vars.RUN_ON_ACTIONS == 'true'
+    # linux: in-cluster RUNNER_LINUX_X64_4 is the build pod. windows: in-cluster RUNNER_WINDOWS_X64 is the Windows builder
+    # VM's label list (JSON); forks have neither variable and use GitHub's images. macOS: a runner of the leg's own
+    # architecture, because `yarn install` fetches host-architecture helpers (ffmpeg-static) that packaging does not replace.
+    runs-on: ${{ matrix.os == 'linux' && (vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest') || matrix.os == 'windows' && (vars.RUNNER_WINDOWS_X64 && fromJSON(vars.RUNNER_WINDOWS_X64) || 'windows-latest') || matrix.arch == 'x64' && 'macos-15-intel' || 'macos-latest' }}
+    defaults:
+      run:
+        # Git Bash on Windows, as on GitHub's Windows images.
+        shell: bash
+    env:
+      NODE_ENV: production
+      # GitHub's artifact storage for ever-co is full ("Artifact storage quota has been hit"; Free plan, billing
+      # locked), so builds upload to our own storage (MinIO bucket `ci-artifacts`, 14-day expiry) when the repo has
+      # the CI_ARTIFACTS_S3_* settings. Forks have none and keep actions/upload-artifact.
+      CI_ARTIFACTS_S3: ${{ secrets.CI_ARTIFACTS_S3_SECRET_ACCESS_KEY != '' && vars.CI_ARTIFACTS_S3_BUCKET != '' && vars.CI_ARTIFACTS_S3_ENDPOINT != '' && vars.CI_ARTIFACTS_S3_ACCESS_KEY_ID != '' && 'true' || 'false' }}
+      # Azure Trusted Signing credentials present: the Windows leg signs (see `Package Electron app`).
+      AZURE_SIGNING: ${{ secrets.AZURE_TENANT_ID != '' && secrets.AZURE_CLIENT_ID != '' && secrets.AZURE_CLIENT_SECRET != '' && 'true' || 'false' }}
+
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, "${{ vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest' }}"]
-        arch: [x64, arm64]
-        node-version: [26.12.1]
+        # One leg per installer architecture. `arch` goes to `nx run desktop:make --arch`. The Windows and Linux targets
+        # pin their architectures in apps/desktop/src/app/options/maker.options.json (Windows: NSIS and portable x64,
+        # since Electron 45 publishes no Windows ia32 build; Linux: AppImage and deb x64), so each of those OSes has one
+        # leg; macOS builds what `arch` says.
+        label: [linux-x64, windows-x64, macos-x64, macos-arm64]
+        include:
+          - label: linux-x64
+            os: linux
+            arch: x64
+          - label: windows-x64
+            os: windows
+            arch: x64
+          - label: macos-x64
+            os: macos
+            arch: x64
+          - label: macos-arm64
+            os: macos
+            arch: arm64
 
-    uses: ./.github/workflows/reusable-build.yml
-    # The called workflow reads CI_ARTIFACTS_S3_SECRET_ACCESS_KEY (our own artifact storage); reusable workflows
-    # only see the caller's secrets when they are passed on.
-    secrets: inherit
-    with:
-      os: ${{ matrix.os }}
-      arch: ${{ matrix.arch }}
-      node-version: ${{ matrix.node-version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.12.1
+          # Skipped with a warning where there is no cache service (the Windows builder VM, reset after every job).
+          cache: 'yarn'
+
+      # Yarn 1 is on GitHub's images and the in-cluster Linux image, not on the Windows builder VM.
+      - name: Set up Yarn
+        run: |
+          command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
+          yarn --version
+
+      # Python build helpers for node-gyp, where the system Python allows it (the Windows builder's Python is enough as
+      # it is).
+      - name: Set up Python packages
+        if: runner.os != 'Windows'
+        run: python3 -m pip install --break-system-packages --user packaging setuptools
+
+      # Azure Trusted Signing: electron-builder runs the TrustedSigning PowerShell module, which installs the `sign` .NET
+      # tool. The Windows builder VM has no .NET SDK, so without this the tool install fails ("sdk-not-found") and signing
+      # fails with it. Same step as Ever Gauzy, Ever Teams and Ever Works.
+      - name: Install the .NET SDK (Azure Trusted Signing)
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install dependencies
+        env:
+          REC_DESKTOP_ADD_NRWL: ${{ vars.REC_DESKTOP_ADD_NRWL }}
+        run: |
+          # NODE_ENV=production (job env) makes yarn 1 skip devDependencies, and nx, @nx/* and electron-builder are
+          # devDependencies: install them all, the build itself still runs with NODE_ENV=production.
+          yarn install --frozen-lockfile --production=false
+          # The lockfile already pins nx and @nx/*. Adding the deprecated @nrwl/node and @nrwl/workspace pulls nested
+          # older nx copies whose post-install died with "Bus error (core dumped)" on Linux (runs 42274412665, 42359453431).
+          # Kept behind a variable in case a build still needs them.
+          # The variable comes in through the environment, never pasted into the script.
+          if [ "$REC_DESKTOP_ADD_NRWL" = "true" ]; then
+            yarn add -D --production=false nx@latest @nrwl/node @nrwl/workspace
+          fi
+
+      - name: Build Electron app
+        run: |
+          npx nx reset
+          npx nx run-many --target=build --configuration=production --verbose
+
+      # Secrets go in as environment variables, never as arguments; only the Windows leg receives the signing ones.
+      # windows-signing-options.mjs writes the maker options with `win.azureSignOptions` when the credentials are set
+      # (the committed file stays unsigned for local builds and forks) and prints only setting names, never values.
+      - name: Package Electron app
+        env:
+          ARCH: ${{ matrix.arch }}
+          DEBUG: ${{ inputs.debug && 'electron-builder' || '' }}
+          AZURE_TENANT_ID: ${{ matrix.os == 'windows' && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_CLIENT_ID: ${{ matrix.os == 'windows' && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_CLIENT_SECRET: ${{ matrix.os == 'windows' && secrets.AZURE_CLIENT_SECRET || '' }}
+          AZURE_CODE_SIGNING_ENDPOINT: ${{ vars.AZURE_CODE_SIGNING_ENDPOINT }}
+          AZURE_CODE_SIGNING_ACCOUNT: ${{ vars.AZURE_CODE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE_NAME: ${{ vars.AZURE_CERT_PROFILE_NAME }}
+          WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME }}
+          # ever-co's own Windows builds must be signed: a missing secret fails the leg instead of shipping unsigned.
+          REC_DESKTOP_REQUIRE_SIGNING: ${{ github.repository_owner == 'ever-co' && 'true' || 'false' }}
+        run: |
+          args=(--arch="$ARCH")
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            node scripts/ci/windows-signing-options.mjs --self-test
+            node scripts/ci/windows-signing-options.mjs --out "$RUNNER_TEMP/maker.options.json"
+            args+=(--makerOptionsPath="$RUNNER_TEMP/maker.options.json")
+          fi
+          yarn make "${args[@]}"
+
+      - name: List produced artifacts
+        run: ls -la dist/executables || true
+
+      # A signed Windows build checks itself before anything is uploaded: the installers and the app executables must
+      # carry a valid, timestamped Authenticode signature by the publisher the build signed as.
+      - name: Verify Windows signatures
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        shell: pwsh
+        run: |
+          # The publisher the build signed as, from the options the packaging step used (one source, already normalized).
+          $options = Get-Content -Raw -LiteralPath (Join-Path $env:RUNNER_TEMP 'maker.options.json') | ConvertFrom-Json
+          $publisher = $options.win.azureSignOptions.publisherName
+          if (-not $publisher) { Write-Host '::error title=Windows signing::the maker options name no publisher'; exit 1 }
+          # Every .exe, nested ones too: electron-builder also signs the helpers under resources/app.asar.unpacked (ffmpeg, ffprobe).
+          $root = (Resolve-Path 'dist/executables').Path
+          $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.exe')
+          if ($files.Count -eq 0) { Write-Host '::error title=Windows signing::no .exe was produced'; exit 1 }
+          $cn = "CN=$publisher"
+          $bad = 0
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            $subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { '(none)' }
+            $stamped = [bool]$sig.TimeStamperCertificate
+            $byUs = $subject -ceq $cn -or $subject.StartsWith("$cn,", [StringComparison]::Ordinal)
+            Write-Host "$($f.FullName.Substring($root.Length + 1)): $($sig.Status); signer: $subject; timestamped: $stamped"
+            if ($sig.Status -ne 'Valid' -or -not $byUs -or -not $stamped) { $bad++ }
+          }
+          if ($bad -gt 0) {
+            Write-Host "::error title=Windows signing::$bad file(s) are not validly signed and timestamped by $publisher"
+            exit 1
+          }
+
+      # One archive of dist/executables/ per leg: its layout differs per maker, and the link is one file.
+      - name: Upload Artifacts to CI artifact storage
+        if: env.CI_ARTIFACTS_S3 == 'true'
+        env:
+          CI_ARTIFACTS_S3_ENDPOINT: ${{ vars.CI_ARTIFACTS_S3_ENDPOINT }}
+          CI_ARTIFACTS_S3_BUCKET: ${{ vars.CI_ARTIFACTS_S3_BUCKET }}
+          CI_ARTIFACTS_S3_ACCESS_KEY_ID: ${{ vars.CI_ARTIFACTS_S3_ACCESS_KEY_ID }}
+          CI_ARTIFACTS_S3_SECRET_ACCESS_KEY: ${{ secrets.CI_ARTIFACTS_S3_SECRET_ACCESS_KEY }}
+          CI_ARTIFACTS_S3_DOWNLOAD_ENDPOINT: ${{ vars.CI_ARTIFACTS_S3_DOWNLOAD_ENDPOINT }}
+          PREFIX: ever-rec-desktop/${{ github.ref_name }}/${{ github.sha }}/${{ matrix.label }}
+          NAME: electron-build-${{ matrix.label }}
+        run: |
+          test -n "$(ls -A dist/executables 2>/dev/null)" || { echo "::error::dist/executables/ is empty"; exit 1; }
+          archive="$RUNNER_TEMP/$NAME.tar.gz"
+          # GNU tar in Git Bash reads "C:\..." as host:path; cygpath gives it a local path.
+          if command -v cygpath >/dev/null 2>&1; then archive=$(cygpath -u "$archive"); fi
+          tar -czf "$archive" -C dist executables
+          node scripts/ci/upload-ci-artifacts.mjs --self-test
+          node scripts/ci/upload-ci-artifacts.mjs --prefix "$PREFIX" "$archive"
+
+      - name: Upload Artifacts
+        if: env.CI_ARTIFACTS_S3 != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: electron-build-${{ matrix.label }}
+          path: dist/executables/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Logs (if failure occurs)
+        if: failure() && env.CI_ARTIFACTS_S3 != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ github.run_id }}-${{ matrix.label }}
+          path: logs/
+          if-no-files-found: ignore
+          retention-days: 7

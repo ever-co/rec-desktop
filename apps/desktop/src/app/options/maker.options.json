@@ -44,7 +44,7 @@
     "target": [
       {
         "target": "nsis",
-        "arch": ["x64", "ia32"]
+        "arch": ["x64"]
       },
       {
         "target": "portable",
@@ -53,6 +53,7 @@
     ]
   },
   "linux": {
+    "executableName": "ever-rec-desktop",
     "icon": "png",
     "target": [
       {
@@ -66,7 +67,9 @@
     ],
     "category": "AudioVideo",
     "desktop": {
-      "MimeType": "x-scheme-handler/ever-rec"
+      "entry": {
+        "MimeType": "x-scheme-handler/ever-rec"
+      }
     }
   },
   "nsis": {
@@ -75,6 +78,9 @@
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
     "shortcutName": "Ever Rec Desktop"
+  },
+  "portable": {
+    "artifactName": "ever-rec-desktop-portable-${version}.${ext}"
   },
   "dmg": {
     "contents": [
