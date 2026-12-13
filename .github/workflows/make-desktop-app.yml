@@ -62,9 +62,9 @@ jobs:
       fail-fast: false
       matrix:
         # One leg per installer architecture. `arch` goes to `nx run desktop:make --arch`. The Windows and Linux targets
-        # pin their architectures in apps/desktop/src/app/options/maker.options.json (Windows: NSIS x64 + ia32 in one
-        # installer, portable x64; Linux: AppImage and deb x64), so each of those OSes has one leg; macOS builds what
-        # `arch` says.
+        # pin their architectures in apps/desktop/src/app/options/maker.options.json (Windows: NSIS and portable x64,
+        # since Electron 45 publishes no Windows ia32 build; Linux: AppImage and deb x64), so each of those OSes has one
+        # leg; macOS builds what `arch` says.
         label: [linux-x64, windows-x64, macos-x64, macos-arm64]
         include:
           - label: linux-x64
