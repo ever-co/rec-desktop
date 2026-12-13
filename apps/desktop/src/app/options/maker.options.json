@@ -76,6 +76,9 @@
     "createStartMenuShortcut": true,
     "shortcutName": "Ever Rec Desktop"
   },
+  "portable": {
+    "artifactName": "ever-rec-desktop-portable-${version}.${ext}"
+  },
   "dmg": {
     "contents": [
       {
