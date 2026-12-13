@@ -42,8 +42,9 @@ jobs:
     # 'true'. Forks run it on their own Actions.
     if: vars.CI_IN_CLUSTER == 'true' || github.repository_owner != 'ever-co' || vars.RUN_ON_ACTIONS == 'true'
     # linux: in-cluster RUNNER_LINUX_X64_4 is the build pod. windows: in-cluster RUNNER_WINDOWS_X64 is the Windows builder
-    # VM's label list (JSON); forks have neither variable and use GitHub's images.
-    runs-on: ${{ matrix.os == 'linux' && (vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest') || matrix.os == 'windows' && (vars.RUNNER_WINDOWS_X64 && fromJSON(vars.RUNNER_WINDOWS_X64) || 'windows-latest') || 'macos-latest' }}
+    # VM's label list (JSON); forks have neither variable and use GitHub's images. macOS: a runner of the leg's own
+    # architecture, because `yarn install` fetches host-architecture helpers (ffmpeg-static) that packaging does not replace.
+    runs-on: ${{ matrix.os == 'linux' && (vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest') || matrix.os == 'windows' && (vars.RUNNER_WINDOWS_X64 && fromJSON(vars.RUNNER_WINDOWS_X64) || 'windows-latest') || matrix.arch == 'x64' && 'macos-15-intel' || 'macos-latest' }}
     defaults:
       run:
         # Git Bash on Windows, as on GitHub's Windows images.
@@ -164,21 +165,27 @@ jobs:
       - name: Verify Windows signatures
         if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
         shell: pwsh
-        env:
-          PUBLISHER: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
         run: |
-          $files = @(Get-ChildItem -Path 'dist/executables/*.exe', 'dist/executables/win-*unpacked/*.exe' -ErrorAction SilentlyContinue)
+          # The publisher the build signed as, from the options the packaging step used (one source, already normalized).
+          $options = Get-Content -Raw -LiteralPath (Join-Path $env:RUNNER_TEMP 'maker.options.json') | ConvertFrom-Json
+          $publisher = $options.win.azureSignOptions.publisherName
+          if (-not $publisher) { Write-Host '::error title=Windows signing::the maker options name no publisher'; exit 1 }
+          # Every .exe, nested ones too: electron-builder also signs the helpers under resources/app.asar.unpacked (ffmpeg, ffprobe).
+          $root = (Resolve-Path 'dist/executables').Path
+          $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.exe')
           if ($files.Count -eq 0) { Write-Host '::error title=Windows signing::no .exe was produced'; exit 1 }
+          $cn = "CN=$publisher"
           $bad = 0
           foreach ($f in $files) {
             $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
             $subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { '(none)' }
             $stamped = [bool]$sig.TimeStamperCertificate
-            Write-Host "$($f.Name): $($sig.Status); signer: $subject; timestamped: $stamped"
-            if ($sig.Status -ne 'Valid' -or $subject -notlike "CN=$($env:PUBLISHER),*" -or -not $stamped) { $bad++ }
+            $byUs = $subject -ceq $cn -or $subject.StartsWith("$cn,", [StringComparison]::Ordinal)
+            Write-Host "$($f.FullName.Substring($root.Length + 1)): $($sig.Status); signer: $subject; timestamped: $stamped"
+            if ($sig.Status -ne 'Valid' -or -not $byUs -or -not $stamped) { $bad++ }
           }
           if ($bad -gt 0) {
-            Write-Host "::error title=Windows signing::$bad file(s) are not validly signed and timestamped by $($env:PUBLISHER)"
+            Write-Host "::error title=Windows signing::$bad file(s) are not validly signed and timestamped by $publisher"
             exit 1
           }
 
