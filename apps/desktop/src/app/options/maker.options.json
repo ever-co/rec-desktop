@@ -53,6 +53,7 @@
     ]
   },
   "linux": {
+    "executableName": "ever-rec-desktop",
     "icon": "png",
     "target": [
       {
