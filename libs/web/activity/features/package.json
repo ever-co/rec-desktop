@@ -6,6 +6,6 @@
     "@angular/core": "^19.2.0"
   },
   "sideEffects": false,
-  "license": "GPL-3.0",
+  "license": "Apache-2.0",
   "private": false
 }
