@@ -13,5 +13,5 @@
   "description": "This library was generated with [Nx](https://nx.dev).",
   "main": "index.js",
   "author": "Ever Co. LTD <ever@ever.co> (https://ever.co)",
-  "license": "GPL-3.0"
+  "license": "Apache-2.0"
 }
