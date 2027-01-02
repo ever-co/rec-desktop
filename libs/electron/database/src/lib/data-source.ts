@@ -77,6 +77,8 @@ export const appDataSource = new DataSource({
     TimeLogSubscriber
   ],
   enableWAL: true,
+  // TypeORM 1.0 throws on null/undefined in where criteria by default; 0.3 skipped them.
+  invalidWhereValuesBehavior: { null: 'ignore', undefined: 'ignore' },
   prepareDatabase: (db) => {
     db.pragma('cipher = "sqlcipher"');
   },

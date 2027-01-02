@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -72,6 +77,7 @@ import { VideoComponent } from '@ever-co/video-ui';
     PlayerContainerComponent,
   ],
   templateUrl: './video-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './video-detail.component.scss',
 })
 export class VideoDetailComponent implements OnInit, OnDestroy {
@@ -121,7 +127,7 @@ export class VideoDetailComponent implements OnInit, OnDestroy {
                 where: {
                   id: params['id'],
                 },
-                relations: ['metadata', 'audio', 'audio.metadata'],
+                relations: { metadata: true, audio: { metadata: true } },
               }),
             );
           } else {

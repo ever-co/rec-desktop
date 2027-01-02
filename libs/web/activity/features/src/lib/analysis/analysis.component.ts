@@ -6,7 +6,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -46,6 +46,7 @@ import {
   ],
   templateUrl: './analysis.component.html',
   styleUrl: './analysis.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('fadeSlideInOut', [
       transition(':enter', [

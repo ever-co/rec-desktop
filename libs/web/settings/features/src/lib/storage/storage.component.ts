@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -59,6 +59,7 @@ import { UploadConfigComponent } from '../upload-config/upload-config.component'
     ActionButtonGroupComponent,
   ],
   templateUrl: './storage.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './storage.component.scss',
 })
 export class StorageComponent implements OnInit, OnDestroy {

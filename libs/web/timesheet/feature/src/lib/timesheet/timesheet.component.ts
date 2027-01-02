@@ -1,6 +1,6 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -77,6 +77,7 @@ import { TimesheetViewComponent } from '../timesheet-view/timesheet-view.compone
     TimesheetHeatMapWidgetComponent,
   ],
   templateUrl: './timesheet.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timesheet.component.scss',
 })
 export class TimesheetComponent implements OnInit, OnDestroy {

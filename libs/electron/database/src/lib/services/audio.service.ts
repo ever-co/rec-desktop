@@ -28,7 +28,7 @@ export class AudioService implements IAudioService {
     const metadata = await this.audioMetadataService.save(input.metadata);
     audio.metadata = metadata;
     const { id } = await this.repository.save(audio);
-    return this.findOne({ where: { id }, relations: ['metadata'] });
+    return this.findOne({ where: { id }, relations: { metadata: true } });
   }
 
   public async update(

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { selectGenerateVideoState } from '@ever-co/generate-video-data-access';
 import { Store } from '@ngrx/store';
@@ -9,6 +9,7 @@ import { map, Observable, Subject, takeUntil } from 'rxjs';
   selector: 'lib-generate-video-progress',
   imports: [CommonModule, MatProgressBarModule],
   templateUrl: './generate-video-progress.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './generate-video-progress.component.scss',
 })
 export class GenerateVideoProgressComponent {

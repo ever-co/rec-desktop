@@ -70,8 +70,8 @@
         @if (screenshot.metadata?.application?.icon) {
           <img
             libIconFallback
-            [src]="screenshot.metadata?.application?.icon"
-            [alt]="screenshot.metadata?.application?.name"
+            [src]="$safeNavigationMigration(screenshot.metadata?.application?.icon)"
+            [alt]="$safeNavigationMigration(screenshot.metadata?.application?.name)"
             class="w-10 h-10 rounded-full object-cover"
             loading="lazy"
           />

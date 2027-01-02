@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
@@ -56,6 +56,7 @@ import {
     GalleryButtonsActionComponent,
   ],
   templateUrl: './screenshot-gallery.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './screenshot-gallery.component.scss',
 })
 export class ScreenshotGalleryComponent implements OnInit, OnDestroy {

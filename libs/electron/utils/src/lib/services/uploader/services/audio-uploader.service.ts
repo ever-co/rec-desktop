@@ -16,7 +16,7 @@ export class AudioUploaderService extends UploaderService<IAudio> {
   protected override async prepareFiles(upload: IUpload) {
     const data = await this.service.findAll({
       where: { id: In(upload.ids) },
-      relations: ['metadata'],
+      relations: { metadata: true },
     });
 
     return data.map((item: IAudio) => ({

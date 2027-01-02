@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { HumanizeBytesPipe } from '@ever-co/shared-service';
@@ -14,6 +14,7 @@ import { IUploadItem } from '@ever-co/upload-data-access';
     HumanizeBytesPipe,
   ],
   templateUrl: './upload-progress.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './upload-progress.component.scss',
 })
 export class UploadProgressComponent {

@@ -5,14 +5,14 @@
         {{ metadata?.name || 'Audio File' }}
       </div>
       <div class="flex-grow">
-        @if(audio?.synced !== undefined) {
+        @if($safeNavigationMigration(audio?.synced) !== undefined) {
           <div class="text-sm font-medium">
             <mat-icon
               class="cursor-pointer"
               [matTooltip]="audio?.synced ? 'Synced' : 'Not Synced'"
           [ngClass]="{
             'text-red-500': !audio?.synced,
-            'text-green-500': audio?.synced
+            'text-green-500': $safeNavigationMigration(audio?.synced)
           }"
               >
               {{ audio?.synced ? 'cloud_done' : 'cloud_off' }}
@@ -26,12 +26,12 @@
         <div class="flex items-center">
           <mat-icon class="text-gray-600 mr-2">access_time</mat-icon>
           <span class="text-gray-700">{{
-            metadata?.duration | humanize : 's'
+            $safeNavigationMigration(metadata?.duration) | humanize : 's'
           }}</span>
         </div>
         <div class="flex items-center">
           <mat-icon class="text-gray-600 mr-2">sd_storage</mat-icon>
-          <span class="text-gray-700">{{ metadata?.size | humanizeBytes }}</span>
+          <span class="text-gray-700">{{ $safeNavigationMigration(metadata?.size) | humanizeBytes }}</span>
         </div>
       </div>
       <mat-divider></mat-divider>
@@ -53,7 +53,7 @@
             <mat-icon class="text-gray-600 mr-2">graphic_eq</mat-icon>
             <div>
               <div class="text-sm text-gray-500">Sample Rate</div>
-              <div class="text-gray-700">{{ metadata?.rate | sampleRate }}</div>
+              <div class="text-gray-700">{{ $safeNavigationMigration(metadata?.rate) | sampleRate }}</div>
             </div>
           </div>
         }
@@ -94,7 +94,7 @@
               <div class="flex justify-center gap-4 p-4 pt-0">
                 @if(audio?.videoId) {
                   <button
-                    (click)="viewVideo.emit(audio?.videoId)"
+                    (click)="viewVideo.emit($safeNavigationMigration(audio?.videoId))"
                     mat-stroked-button
                     color="primary"
                     class="flex items-center"
@@ -104,7 +104,7 @@
                   </button>
                   } @if(audio?.timeLogId && hideTimeLogAction !== true) {
                   <button
-                    (click)="viewTimeLog.emit(audio?.timeLogId)"
+                    (click)="viewTimeLog.emit($safeNavigationMigration(audio?.timeLogId))"
                     mat-stroked-button
                     color="primary"
                     class="flex items-center"

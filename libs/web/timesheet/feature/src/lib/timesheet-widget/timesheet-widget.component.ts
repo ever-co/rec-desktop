@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -31,6 +31,7 @@ import { map, Observable, Subject, takeUntil, tap } from 'rxjs';
     PopoverDirective,
   ],
   templateUrl: './timesheet-widget.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timesheet-widget.component.scss',
 })
 export class TimesheetWidgetComponent implements OnInit, OnDestroy {

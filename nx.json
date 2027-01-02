@@ -4,7 +4,7 @@
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": [
       "default",
-      "!{projectRoot}/.eslintrc.json",
+      "!{projectRoot}/eslint.config.*",
       "!{projectRoot}/eslint.config.js",
       "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
       "!{projectRoot}/tsconfig.spec.json",
@@ -15,32 +15,10 @@
     "sharedGlobals": []
   },
   "targetDefaults": {
-    "@angular-devkit/build-angular:application": {
+    "@angular/build:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.js"
-      ]
-    },
-    "@nx/jest:jest": {
-      "cache": true,
-      "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
-      }
     },
     "@nx/js:tsc": {
       "cache": true,
@@ -54,7 +32,40 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    }
+    },
+    "lint": [
+      {
+        "filter": {
+          "plugin": "@nx/eslint/plugin"
+        },
+        "inputs": [
+          "default",
+          "^default",
+          "{workspaceRoot}/eslint.config.*",
+          "{workspaceRoot}/eslint.config.js",
+          "{workspaceRoot}/tools/eslint-rules/**/*",
+          {
+            "externalDependencies": ["eslint"]
+          }
+        ]
+      }
+    ],
+    "test": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ]
   },
   "generators": {
     "@nx/angular:application": {
@@ -85,12 +96,6 @@
     },
     "@schematics/angular:service": {
       "type": "service"
-    },
-    "@nx/angular:scam": {
-      "type": "component"
-    },
-    "@nx/angular:scam-directive": {
-      "type": "directive"
     },
     "@nx/angular:guard": {
       "typeSeparator": "."
@@ -131,11 +136,140 @@
         "targetName": "eslint:lint",
         "extensions": ["ts", "tsx", "js", "jsx", "html", "vue"]
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "apps/desktop/**/*",
+        "apps/ui/**/*",
+        "libs/electron/data-access/**/*",
+        "libs/shared/components/**/*",
+        "libs/shared/date-picker/data-access/**/*",
+        "libs/shared/date-picker/feature/**/*",
+        "libs/shared/service/**/*",
+        "libs/web/breadcrumb/data-access/**/*",
+        "libs/web/breadcrumb/feature/**/*",
+        "libs/web/generate-video/data-access/**/*",
+        "libs/web/generate-video/feature/**/*",
+        "libs/web/screenshot/data-access/**/*",
+        "libs/web/screenshot/feature/**/*",
+        "libs/web/screenshot/ui/**/*",
+        "libs/web/timesheet/ui/**/*",
+        "libs/web/user/data-access/**/*",
+        "libs/web/user/feature/**/*",
+        "libs/web/user/ui/**/*",
+        "libs/web/video/data-access/**/*",
+        "libs/web/video/feature/**/*",
+        "libs/web/video/ui/**/*",
+        "libs/shared/environment/**/*",
+        "libs/shared/factory/**/*",
+        "libs/web/activity/data-access/**/*",
+        "libs/web/activity/features/**/*",
+        "libs/web/audio/data-access/**/*",
+        "libs/web/audio/feature/**/*",
+        "libs/web/audio/ui/**/*",
+        "libs/web/dashboard/**/*",
+        "libs/web/layout/**/*",
+        "libs/web/library/**/*",
+        "libs/web/notification/data-access/**/*",
+        "libs/web/notification/features/**/*",
+        "libs/web/photo/data-access/**/*",
+        "libs/web/photo/feature/**/*",
+        "libs/web/photo/ui/**/*",
+        "libs/web/search/**/*",
+        "libs/web/settings/data-access/**/*",
+        "libs/web/settings/features/**/*",
+        "libs/web/sidebar/data-access/**/*",
+        "libs/web/sidebar/features/**/*",
+        "libs/web/timeline/data-access/**/*",
+        "libs/web/timeline/features/**/*",
+        "libs/web/timesheet/data-access/**/*",
+        "libs/web/timesheet/feature/**/*",
+        "libs/web/upload/data-access/**/*",
+        "libs/web/upload/features/**/*",
+        "libs/web/webcam/data-access/**/*",
+        "libs/web/webcam/feature/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": [
+        "apps/desktop/**/*",
+        "apps/ui/**/*",
+        "libs/core/data-access/**/*",
+        "libs/core/feature/**/*",
+        "libs/core/ui/**/*",
+        "libs/electron/data-access/**/*",
+        "libs/electron/database/**/*",
+        "libs/electron/event/**/*",
+        "libs/electron/utils/**/*",
+        "libs/electron/window/**/*",
+        "libs/shared/components/**/*",
+        "libs/shared/date-picker/data-access/**/*",
+        "libs/shared/date-picker/feature/**/*",
+        "libs/shared/environment/**/*",
+        "libs/shared/factory/**/*",
+        "libs/shared/service/**/*",
+        "libs/shared/utils/**/*",
+        "libs/web/activity/data-access/**/*",
+        "libs/web/activity/features/**/*",
+        "libs/web/audio/data-access/**/*",
+        "libs/web/audio/feature/**/*",
+        "libs/web/audio/ui/**/*",
+        "libs/web/auth/data-access/**/*",
+        "libs/web/auth/feature/**/*",
+        "libs/web/auth/ui/**/*",
+        "libs/web/breadcrumb/data-access/**/*",
+        "libs/web/breadcrumb/feature/**/*",
+        "libs/web/dashboard/**/*",
+        "libs/web/generate-video/data-access/**/*",
+        "libs/web/generate-video/feature/**/*",
+        "libs/web/layout/**/*",
+        "libs/web/library/**/*",
+        "libs/web/notification/data-access/**/*",
+        "libs/web/notification/features/**/*",
+        "libs/web/photo/data-access/**/*",
+        "libs/web/photo/feature/**/*",
+        "libs/web/photo/ui/**/*",
+        "libs/web/screenshot/data-access/**/*",
+        "libs/web/screenshot/feature/**/*",
+        "libs/web/screenshot/ui/**/*",
+        "libs/web/search/**/*",
+        "libs/web/settings/data-access/**/*",
+        "libs/web/settings/features/**/*",
+        "libs/web/sidebar/data-access/**/*",
+        "libs/web/sidebar/features/**/*",
+        "libs/web/timeline/data-access/**/*",
+        "libs/web/timeline/features/**/*",
+        "libs/web/timesheet/data-access/**/*",
+        "libs/web/timesheet/feature/**/*",
+        "libs/web/timesheet/ui/**/*",
+        "libs/web/upload/data-access/**/*",
+        "libs/web/upload/features/**/*",
+        "libs/web/user/data-access/**/*",
+        "libs/web/user/feature/**/*",
+        "libs/web/user/ui/**/*",
+        "libs/web/video/data-access/**/*",
+        "libs/web/video/feature/**/*",
+        "libs/web/video/ui/**/*",
+        "libs/web/webcam/data-access/**/*",
+        "libs/web/webcam/feature/**/*"
+      ]
     }
   ],
   "release": {
     "version": {
       "preVersionCommand": "npx nx run-many -t build"
     }
+  },
+  "affected": {
+    "legacy": true
   }
 }

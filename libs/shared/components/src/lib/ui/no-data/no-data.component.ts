@@ -1,5 +1,5 @@
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
     selector: 'lib-no-data',
     imports: [MatIconModule, MatButtonModule],
     templateUrl: './no-data.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './no-data.component.scss'
 })
 export class NoDataComponent {

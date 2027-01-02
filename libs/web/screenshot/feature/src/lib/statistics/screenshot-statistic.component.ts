@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -49,6 +49,7 @@ import {
     NumberSuffixPipe,
   ],
   templateUrl: './screenshot-statistic.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './screenshot-statistic.component.scss',
 })
 export class ScreenshotStatisticComponent implements OnInit {

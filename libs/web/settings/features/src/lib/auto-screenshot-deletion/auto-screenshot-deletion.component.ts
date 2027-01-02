@@ -1,5 +1,5 @@
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -23,6 +23,7 @@ import { Subject, takeUntil, tap } from 'rxjs';
     MatSlideToggleModule
 ],
     templateUrl: './auto-screenshot-deletion.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auto-screenshot-deletion.component.scss'
 })
 export class AutoScreenshotDeletionComponent implements OnInit, OnDestroy {

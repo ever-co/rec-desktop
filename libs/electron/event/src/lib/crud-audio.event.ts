@@ -41,7 +41,7 @@ export function crudAudioEvent(): void {
             }
           }
         },
-        relations: ['metadata', 'chunks'],
+        relations: { metadata: true, chunks: true },
         order: { createdAt: 'DESC' },
         skip: (page - 1) * limit,
         take: limit,

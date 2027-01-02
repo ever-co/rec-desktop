@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -56,6 +56,7 @@ import {
     GalleryButtonsActionComponent,
   ],
   templateUrl: './video-gallery.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './video-gallery.component.scss',
 })
 export class VideoGalleryComponent implements OnInit, OnDestroy {

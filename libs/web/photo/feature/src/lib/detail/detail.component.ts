@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -52,6 +57,7 @@ import {
     MatTooltipModule,
   ],
   templateUrl: './detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './detail.component.scss',
 })
 export class DetailComponent implements OnInit, OnDestroy {
@@ -95,7 +101,7 @@ export class DetailComponent implements OnInit, OnDestroy {
                 where: {
                   id: params['id'],
                 },
-                relations: ['metadata'],
+                relations: { metadata: true },
               }),
             );
           } else {

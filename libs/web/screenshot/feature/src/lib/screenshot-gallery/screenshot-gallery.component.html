@@ -6,7 +6,7 @@
   >
     @for (screenshot of screenshots$ | async; track screenshot.id) {
       <div
-        [ngClass]="{ 'stack-cards': screenshot.chunks?.length }"
+        [ngClass]="{ 'stack-cards': $safeNavigationMigration(screenshot.chunks?.length) }"
         class="card"
       >
         <lib-screenshot

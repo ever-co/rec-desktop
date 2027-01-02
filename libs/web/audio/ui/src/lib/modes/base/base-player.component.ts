@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IAudio } from '@ever-co/shared-utils';
 
 export type AudioPlayerMode = 'host' | 'inline' | 'card' | 'player';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class BasePlayerComponent {

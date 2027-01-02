@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -45,6 +45,7 @@ import { Subject, takeUntil, tap } from 'rxjs';
     CodecPipe,
   ],
   templateUrl: './generate-video-setting.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './generate-video-setting.component.scss',
 })
 export class GenerateVideoSettingComponent implements OnInit, OnDestroy {

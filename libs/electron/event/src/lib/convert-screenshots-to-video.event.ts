@@ -64,14 +64,14 @@ export function convertScreenshotsToVideoEvent() {
 
       if (videoIds.length > 0) {
         videos = await videoService.findAll({
-          relations: ['screenshots'],
+          relations: { screenshots: true },
           where: { id: In(videoIds) },
           order: { createdAt: 'ASC' },
           withDeleted: true,
         });
       } else if (isTimeLine) {
         videos = await videoService.findAll({
-          relations: ['screenshots'],
+          relations: { screenshots: true },
           withDeleted: true,
           where: {
             timeLog: { id: timeLogId },

@@ -209,14 +209,14 @@ export class UploadEffects {
         return forkJoin({
           photos: this.uploadService.getPhotos({
             where: { timeLogId },
-            relations: ['metadata'],
+            relations: { metadata: true },
           }),
           audios: this.uploadService.getAudios({
             where: { timeLogId },
-            relations: ['metadata'],
+            relations: { metadata: true },
           }),
           screenshots: this.uploadService.getScreenshots({
-            relations: ['metadata', 'metadata.application'],
+            relations: { metadata: { application: true } },
             where: { video: { id: itemId } },
           }),
         }).pipe(

@@ -5,6 +5,7 @@ import {
   Input,
   OnDestroy,
   Output,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -38,6 +39,7 @@ import { Subject } from 'rxjs';
     MatTooltipModule,
   ],
   templateUrl: './photo.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './photo.component.scss',
 })
 export class PhotoComponent implements OnDestroy, OnDestroy {

@@ -1,6 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { CommonModule, TitleCasePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -62,6 +62,7 @@ interface ChartData {
       ]),
     ]),
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [TitleCasePipe],
 })
 export class DistributionComponent implements OnDestroy, OnInit {

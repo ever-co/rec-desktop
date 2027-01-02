@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -20,6 +20,7 @@ import { selectAudioState } from '@ever-co/audio-data-access';
     NumberSuffixPipe,
   ],
   templateUrl: './widget.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './widget.component.scss',
 })
 export class AudioWidgetComponent implements OnDestroy {

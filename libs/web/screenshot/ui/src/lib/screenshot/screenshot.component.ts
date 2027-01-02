@@ -5,6 +5,7 @@ import {
   Input,
   OnDestroy,
   Output,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -37,6 +38,7 @@ import { Subject } from 'rxjs';
     MatTooltipModule,
   ],
   templateUrl: './screenshot.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './screenshot.component.scss',
 })
 export class ScreenshotComponent implements OnDestroy, OnDestroy {

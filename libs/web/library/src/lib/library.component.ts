@@ -1,5 +1,5 @@
 
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -24,6 +24,7 @@ interface ILink {
   selector: 'lib-library',
   imports: [RouterModule, MatTabsModule, MatIconModule],
   templateUrl: './library.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './library.component.scss',
 })
 export class LibraryComponent implements OnDestroy {

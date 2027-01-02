@@ -12,7 +12,8 @@ export default {
       },
     ],
   },
-  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  // d3 v3+ packages ship ES modules only, so let jest transform them as well.
+  transformIgnorePatterns: ['node_modules/(?!(.*\\.mjs$|d3-[^/]+/|internmap/))'],
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',
     'jest-preset-angular/build/serializers/ng-snapshot',

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -34,6 +34,7 @@ import { Subject, takeUntil, tap } from 'rxjs';
         MatSlideToggleModule,
     ],
     templateUrl: './setting.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './setting.component.scss'
 })
 export class SettingComponent implements OnInit, OnDestroy {
